@@ -1,0 +1,6 @@
+# Bradley-Terry Reward Model
+# Uses binary classification to learn a scalar reward function from pairwise preferences.
+
+trainer: BradleyTerryTrainer
+dataloader: PairedPreferenceDataLoader
+sync_reference: false

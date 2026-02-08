@@ -1,0 +1,38 @@
+[
+  {
+    "type": "pairwise_feedback",
+    "prompt_id": 1,
+    "prompt": [{"role": "user", "content": "What is photosynthesis?"}],
+    "output_A": "Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water. It generally involves the green pigment chlorophyll and generates oxygen as a byproduct.",
+    "output_B": "It's when plants eat sunlight I think.",
+    "label": 0,
+    "reward_A": 0.95,
+    "reward_B": 0.12,
+    "reward_difference": 0.83,
+    "split": "train"
+  },
+  {
+    "type": "pairwise_feedback",
+    "prompt_id": 2,
+    "prompt": [{"role": "user", "content": "Explain the theory of relativity in simple terms."}],
+    "output_A": "Einstein's theory of relativity fundamentally changed our understanding of space, time, and gravity. The special theory says that the laws of physics are the same for all observers moving at constant speeds, and that the speed of light is constant regardless of the observer's motion. The general theory extends this to gravity, describing it as the curvature of spacetime caused by mass and energy.",
+    "output_B": "Relativity is Einstein's famous equation E=mc2. It means energy equals mass times the speed of light squared. This shows that mass and energy are interchangeable.",
+    "label": 0,
+    "reward_A": 0.88,
+    "reward_B": 0.45,
+    "reward_difference": 0.43,
+    "split": "train"
+  },
+  {
+    "type": "pairwise_feedback",
+    "prompt_id": 3,
+    "prompt": [{"role": "user", "content": "How do I make a good cup of coffee?"}],
+    "output_A": "Just put coffee in water and heat it up.",
+    "output_B": "To make a good cup of coffee: 1) Start with freshly roasted, whole bean coffee and grind it just before brewing. 2) Use filtered water heated to 195-205°F (90-96°C). 3) Use a ratio of about 1:16 coffee to water (roughly 2 tablespoons per 6 oz). 4) Choose a brewing method that suits your taste—pour-over for clean flavor, French press for full body, or espresso for concentrated flavor. 5) Brew for the appropriate time (4 minutes for French press, 3-4 minutes for pour-over). 6) Serve immediately for best flavor.",
+    "label": 1,
+    "reward_A": 0.15,
+    "reward_B": 0.92,
+    "reward_difference": -0.77,
+    "split": "test"
+  }
+]

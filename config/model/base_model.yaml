@@ -1,0 +1,52 @@
+# Base model configuration
+# Override name_or_path with the HuggingFace model ID or local path
+
+name_or_path: ???
+tokenizer_name_or_path: null
+
+# Load from a fine-tuned checkpoint
+load_from: null
+from_checkpoint: null
+
+# FSDP transformer layer class name
+block_name: null
+
+# Data types
+policy_dtype: bfloat16
+reference_dtype: bfloat16
+
+# Gradient clipping
+max_grad_norm: 1.0
+
+# Sequence lengths
+max_length: 1250
+max_prompt_length: 625
+
+# Activation checkpointing
+activation_checkpointing: true
+
+# Batch sizes
+batch_size: 32
+microbatch_size: null
+gradient_accumulation_steps: 1
+eval_batch_size: 32
+eval_microbatch_size: null
+
+# Attention implementation
+attn_implementation: eager
+
+# LoRA configuration (optional)
+use_peft: false
+load_lora_from: null
+peft:
+  lora_r: 64
+  lora_alpha: 256
+  lora_dropout: 0.05
+  target_modules: "all-linear"
+
+# Auxiliary reward model (not used for reward model training itself)
+reward_model:
+  path: null
+  model_class: AutoModelForBradleyTerry
+  dtype: float32
+  attn_implementation: flash_attention_2

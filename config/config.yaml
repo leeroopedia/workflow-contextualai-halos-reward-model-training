@@ -1,0 +1,74 @@
+# Bradley-Terry Reward Model Training Configuration
+# ================================================
+# Main Hydra configuration file. Override parameters via command line:
+#   python scripts/train.py loss=bradley-terry model=llama datasets=[ultrabin] exp_name=my-reward-model
+
+seed: 1
+
+# Experiment name (used for output directory and wandb)
+exp_name: ???
+
+# Datasets specified as lists
+train_datasets: ???
+test_datasets: ???
+
+# Debug mode (disables wandb and checkpointing)
+debug: false
+
+# Weights & Biases configuration
+wandb:
+  enabled: true
+  entity: null
+  project: "reward-model-training"
+
+# Output directory for model checkpoints
+cache_dir: .cache/
+local_run_dir: ${cache_dir}/${exp_name}
+
+# Evaluation settings
+do_first_eval: true
+minimum_log_interval_secs: 1.0
+intermediate_checkpoints: false
+
+defaults:
+- _self_
+- model: ???
+- loss: ???
+
+# Trainer class (set by loss config)
+trainer: BradleyTerryTrainer
+
+template_tokens: []
+
+# Training hyperparameters
+lr: 5e-6
+n_epochs: 1
+n_examples: null
+n_eval_examples: 256
+eval_every: 1024
+save_every: 5120
+step_scheduler_with_optimizer: false
+
+# Optimizer settings
+optimizer: AdamW
+weight_decay: 0.01
+beta1: 0.9
+beta2: 0.999
+eps: 1e-5
+warmup: 0.10
+
+# Reference model settings (not used for Bradley-Terry)
+cache_reference_logprobs: false
+load_reference_logprobs: null
+
+# Humanline alignment (not used for Bradley-Terry)
+humanline: false
+log_epsilon_P: -1.0
+log_epsilon_R: 1.5
+
+# Online training (not used for Bradley-Terry)
+online: false
+
+# Dataloader settings
+frac_unique_desirable: 1.0
+frac_unique_undesirable: 1.0
